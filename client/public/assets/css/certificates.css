@@ -1,0 +1,62 @@
+/* Certificate verification & management (3rd update). All selectors are namespaced .cert-* or .cm-*;
+   this file is loaded only on the new pages and does not alter existing components. */
+
+/* ---- public page ---- */
+.cert-wrap{max-width:720px}
+.cert-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.5rem;box-shadow:var(--shadow)}
+.cert-label{display:block;font-weight:700;color:var(--navy);margin-bottom:.4rem}
+.cert-input{width:100%;min-height:52px;padding:.7rem .95rem;border:1.5px solid #7f93ad;border-radius:var(--radius-sm);font:inherit;font-size:1.05rem;letter-spacing:.03em;background:#fff;color:var(--ink)}
+.cert-input[aria-invalid=true]{border-color:#a01813}
+.cert-help{font-size:.88rem;color:var(--muted);margin:.45rem 0 1rem}
+.cert-error-text{color:#a01813;font-weight:600;margin:.4rem 0 1rem}
+.cert-submit{width:100%;min-height:52px;font-size:1.05rem}
+.cert-privacy{font-size:.9rem;color:var(--muted);margin:1rem 0 1.5rem}
+.cert-back{margin-top:1.75rem}
+.cert-result-wrap{outline:none}
+.cert-result{border:2px solid;border-radius:var(--radius);padding:1.25rem 1.4rem;margin-bottom:1rem}
+.cert-result-head{display:flex;gap:1rem;align-items:flex-start}
+.cert-result-head h2{margin:0 0 .25rem;font-size:1.35rem}
+.cert-result-head p{margin:0}
+.cert-icon{flex:none}
+.cert-result--valid{background:#effaf3;border-color:#2f9e5f}.cert-result--valid h2{color:#14632f}
+.cert-result--revoked{background:#fff7e1;border-color:#d99a00}.cert-result--revoked h2{color:#7a5200}
+.cert-result--error{background:#fdecee;border-color:#e0707a}.cert-result--error h2{color:#9d1c28}
+.cert-details{display:grid;grid-template-columns:minmax(7.5rem,max-content) minmax(0,1fr);gap:.55rem 1.25rem;margin:1.1rem 0 0;padding-top:1rem;border-top:1px solid rgba(37,50,68,.18)}
+.cert-details dt{color:var(--muted);font-weight:500}
+.cert-details dd{margin:0;font-weight:600;color:var(--ink);overflow-wrap:anywhere}
+@media(max-width:480px){.cert-details{grid-template-columns:minmax(0,1fr);gap:.1rem}.cert-details dd{margin-bottom:.6rem}}
+
+/* ---- status badges (text + dot, never colour alone) ---- */
+.cert-badge{display:inline-flex;align-items:center;gap:.4rem;padding:.2rem .7rem;border-radius:999px;font-size:.82rem;font-weight:700;white-space:nowrap}
+.cert-badge::before{content:"";width:.55rem;height:.55rem;border-radius:50%;background:currentColor}
+.cert-badge--active{background:#e3f6ea;color:#14632f}
+.cert-badge--revoked{background:#fff1cc;color:#7a5200}
+
+/* ---- admin manager ---- */
+.cm-top{display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between;align-items:center;margin-bottom:1.25rem}
+.cm-sub{margin:0;color:var(--muted)}
+.cm-filters{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) auto;gap:.75rem;align-items:end;margin-bottom:1.25rem}
+.cm-filters .field{margin:0}
+@media(max-width:760px){.cm-filters{grid-template-columns:minmax(0,1fr)}}
+.cm-count{margin:0 0 .5rem;color:var(--muted)}
+.cm-table th,.cm-table td{vertical-align:middle}
+.cm-table td:nth-child(3),.cm-table td:nth-child(4){white-space:nowrap}
+.cm-table td:last-child{min-width:15.5rem}
+.cm-btn{display:inline-flex;align-items:center;min-height:38px;padding:.3rem .85rem;border:1px solid var(--line);border-radius:8px;background:#f5f7fa;color:var(--navy);font-weight:600;font-size:.9rem;text-decoration:none}
+.cm-btn:hover{background:#e9eef5;color:var(--navy)}
+.cm-btn--edit{background:#e8f1fb;border-color:#c7dbf1;color:#14437a}
+.cm-btn--delete{background:#fdecee;border-color:#f1bcc2;color:#a01824}.cm-btn--delete:hover{background:#fad9dd;color:#8a1320}
+.cm-note{margin-top:1rem;font-size:.9rem;color:var(--muted)}
+.cm-edit{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:1.5rem;align-items:start}
+@media(max-width:860px){.cm-edit{grid-template-columns:minmax(0,1fr)}}
+.cm-form{max-width:none}
+.cm-code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.04em;background:var(--gray)!important}
+.cm-side{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.25rem}
+.cm-side h2{font-size:1.1rem}
+.cm-confirm{max-width:560px;background:#fff;border:1px solid var(--line);border-left-width:6px;border-radius:var(--radius);padding:1.5rem;box-shadow:var(--shadow)}
+.cm-confirm h2{margin-top:0}
+.cm-confirm--red{border-left-color:#c62828}.cm-confirm--red h2{color:#a01824}
+.cm-confirm--amber{border-left-color:#d99a00}.cm-confirm--amber h2{color:#7a5200}
+.cm-confirm--green{border-left-color:#2f9e5f}.cm-confirm--green h2{color:#14632f}
+.cm-confirm-details{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:.3rem 1rem;margin:1rem 0 1.25rem;padding:.9rem;background:var(--gray);border-radius:var(--radius-sm)}
+.cm-confirm-details dt{color:var(--muted)}.cm-confirm-details dd{margin:0;font-weight:600;overflow-wrap:anywhere}

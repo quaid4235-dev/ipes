@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 560" role="img" aria-label="Illustration of learners studying together in a classroom">
+<rect width="800" height="560" rx="28" fill="#E6F0F7"/>
+<rect x="500" y="40" width="250" height="290" rx="10" fill="#CFE5F2"/><path d="M625 40v290M500 185h250" stroke="#fff" stroke-width="8"/>
+<rect x="50" y="48" width="380" height="190" rx="12" fill="#0B2447"/><rect x="50" y="48" width="380" height="190" rx="12" fill="none" stroke="#9aa9bd" stroke-width="6"/>
+<text x="80" y="118" font-family="Georgia,serif" font-size="40" fill="#fff">Speak with</text><text x="80" y="170" font-family="Georgia,serif" font-size="40" fill="#5fd0d3">Confidence</text>
+<rect x="0" y="400" width="800" height="160" fill="#B98F63"/><rect x="0" y="392" width="800" height="22" fill="#D8B88C"/>
+<!-- woman, navy scarf -->
+<path d="M120 400Q120 300 215 300Q310 300 310 400Z" fill="#0B2447"/><circle cx="215" cy="250" r="56" fill="#0B2447"/><ellipse cx="215" cy="258" rx="36" ry="42" fill="#E2B48C"/><circle cx="202" cy="256" r="4" fill="#2b1b12"/><circle cx="228" cy="256" r="4" fill="#2b1b12"/><path d="M205 278q10 7 20 0" stroke="#8a4b3a" stroke-width="3" fill="none" stroke-linecap="round"/>
+<!-- man, beard -->
+<path d="M330 400Q330 305 420 305Q510 305 510 400Z" fill="#E9DFCB"/><circle cx="420" cy="255" r="42" fill="#D9A47C"/><path d="M378 248Q380 205 420 205Q462 205 462 248Q440 228 420 230Q398 228 378 248Z" fill="#241a14"/><path d="M382 262Q384 306 420 308Q456 306 458 262Q440 288 420 288Q400 288 382 262Z" fill="#241a14"/><circle cx="406" cy="256" r="4" fill="#2b1b12"/><circle cx="434" cy="256" r="4" fill="#2b1b12"/>
+<!-- woman, light scarf -->
+<path d="M540 400Q540 310 625 310Q710 310 710 400Z" fill="#7D5A8C"/><circle cx="625" cy="262" r="50" fill="#EBD9C9"/><ellipse cx="625" cy="270" rx="33" ry="38" fill="#E8B993"/><circle cx="613" cy="268" r="4" fill="#2b1b12"/><circle cx="637" cy="268" r="4" fill="#2b1b12"/><path d="M615 288q10 6 20 0" stroke="#8a4b3a" stroke-width="3" fill="none" stroke-linecap="round"/>
+<!-- notebooks -->
+<g fill="#fff" stroke="#c7d1de" stroke-width="2"><rect x="150" y="420" width="170" height="90" rx="6" transform="rotate(-4 235 465)"/><rect x="380" y="425" width="170" height="90" rx="6" transform="rotate(3 465 470)"/><rect x="590" y="420" width="150" height="90" rx="6"/></g>
+<g stroke="#9fb0c4" stroke-width="3"><path d="M170 450h120M170 470h110M400 455h120M400 475h100M610 450h110M610 470h90"/></g>
+<path d="M300 430l70-25" stroke="#F5B700" stroke-width="7" stroke-linecap="round"/>
+</svg>

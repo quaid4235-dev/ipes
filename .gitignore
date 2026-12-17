@@ -1,0 +1,10 @@
+node_modules/
+.env
+dist/
+server/uploads/posts/*
+!server/uploads/posts/.gitkeep
+server/uploads/applicants/*
+!server/uploads/applicants/.gitkeep
+# instructor photos ARE seeded content (shahab.jpg), so not ignored
+*.log
+.DS_Store
