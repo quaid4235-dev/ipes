@@ -68,7 +68,7 @@ export default function Footer() {
           </p>
         </div>
         <div className="container copy">
-          <Link to="/courses">Courses</Link> · <Link to="/study-abroad">Study Abroad</Link> · <Link to="/apply">Admission form</Link> · <Link to="/verify-certificate">Verify Certificate</Link> · <Link to="/privacy">Privacy Notice</Link> · © {year} IPES Peshawar
+          <Link to="/courses">Courses</Link> · <Link to="/study-abroad">Study Abroad</Link> · <Link to="/apply">Admission form</Link> · <Link to="/verify-certificate">Verify Certificate</Link> · <Link to="/privacy">Privacy Notice</Link> · <Link className="foot-admin-login" to="/admin/login">Login</Link> · © {year} IPES Peshawar
         </div>
       </footer>
       <a className="wa-float" href={whatsappLink} target="_blank" rel="noopener noreferrer" aria-label="Enquire on WhatsApp (opens in a new tab)">
