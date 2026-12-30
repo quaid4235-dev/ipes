@@ -12,9 +12,9 @@ function initials(name) {
 }
 
 const CARDS = [
-  { slug: 'english', name: 'English Courses', text: 'Spoken English, grammar, conversation and English for the office and professionals.', photo: 'english-course.jpg', tint: 'c-blue', glyph: 'Aa', alt: 'Students learning together in a classroom' },
-  { slug: 'safety', name: 'Safety Courses', text: 'Workplace safety training: NEBOSH, OSHA and IOSH. Details confirmed by IPES.', photo: 'safety-course.jpg', tint: 'c-sand', glyph: '!', alt: 'Safety worker at an industrial work site' },
-  { slug: 'computer-it', name: 'Computer & IT Courses', text: 'Computer skills, MS Office, design, programming, web, video and digital skills.', photo: 'computer-course.jpg', tint: 'c-mint', glyph: '</>', alt: 'Laptop with a computer application on screen' },
+  { slug: 'english', name: 'English Courses', text: 'Spoken English, grammar, conversation and English for the office and professionals.', photo: 'https://images.pexels.com/photos/6550408/pexels-photo-6550408.jpeg?auto=compress&w=1280&h=800&fit=crop', tint: 'c-blue', glyph: 'Aa', alt: 'Open English dictionary and notebook on a study desk' },
+  { slug: 'safety', name: 'Safety Courses', text: 'Workplace safety training: NEBOSH, OSHA and IOSH. Details confirmed by IPES.', photo: 'https://images.pexels.com/photos/8487720/pexels-photo-8487720.jpeg?auto=compress&w=1280&h=800&fit=crop', tint: 'c-sand', glyph: '!', alt: 'Hard hat, safety gloves, glasses and high-visibility vest' },
+  { slug: 'computer-it', name: 'Computer & IT Courses', text: 'Computer skills, MS Office, design, programming, web, video and digital skills.', photo: 'https://images.pexels.com/photos/574073/pexels-photo-574073.jpeg?auto=compress&w=1280&h=800&fit=crop', tint: 'c-mint', glyph: '</>', alt: 'Laptop showing programming code beside a notebook' },
 ];
 const SHORT_NAMES = { 'University Internal English Tests': 'University Tests', 'Duolingo English Test': 'Duolingo' };
 
@@ -49,7 +49,7 @@ export default function Home() {
             </ul>
           </div>
           <figure className="hero-img">
-            <img src="/assets/img/photos/hero.jpg" width="800" height="560" fetchpriority="high" alt="Two adult students writing in notebooks at desks in a bright classroom" />
+            <img src="https://images.pexels.com/photos/6281998/pexels-photo-6281998.jpeg?auto=compress&w=1600&h=1120&fit=crop" width="800" height="560" fetchpriority="high" alt="Three students in hijabs holding books and smiling at their institute" />
           </figure>
         </div>
       </section>
@@ -72,7 +72,7 @@ export default function Home() {
                   <a className="wa-link" href={`${whatsappLink}`} target="_blank" rel="noopener noreferrer">Enquire on WhatsApp <span aria-hidden="true">→</span></a>
                 </div>
                 <div className="cat-media">
-                  <img src={`/assets/img/photos/${c.photo}`} width="600" height="400" loading="lazy" alt={c.alt} />
+                  <img src={c.photo} width="600" height="400" loading="lazy" alt={c.alt} />
                 </div>
               </article>
             ))}
