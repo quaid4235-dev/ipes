@@ -1,19 +1,7 @@
 
 import { Link } from 'react-router-dom';
+import { getMediaUrl } from '../utils/media.js';
 
-const API_ORIGIN = 'https://ipes-diht.onrender.com';
-
-function getMediaUrl(url) {
-  if (!url) return '';
-
-  // Keep full URLs unchanged
-  if (url.startsWith('http://') || url.startsWith('https://')) {
-    return url;
-  }
-
-  // Add backend URL to relative media paths
-  return `${API_ORIGIN}${url.startsWith('/') ? '' : '/'}${url}`;
-}
 
 export default function PostCard({ post }) {
   const imageUrl = getMediaUrl(post.mediaUrl);

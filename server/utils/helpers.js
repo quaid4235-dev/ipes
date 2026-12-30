@@ -66,5 +66,8 @@ export function excerpt(s, n = 160) {
 }
 
 export function publicPostMediaUrl(p) {
-  return p.mediaType && p.mediaType !== 'none' && p.mediaFile ? `/uploads/posts/${p.mediaFile}` : null;
+  if (!p.mediaType || p.mediaType === 'none' || !p.mediaFile) return null;
+  if (/^https?:\/\//.test(p.mediaFile)) return p.mediaFile; // Cloudinary URL
+  if (p.mediaFile.startsWith('uploads/')) return `/${p.mediaFile}`;
+  return `/uploads/posts/${p.mediaFile}`; // legacy bare filename
 }

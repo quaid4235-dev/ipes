@@ -3,18 +3,8 @@ import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import api from '../api/client.js';
 import { sanitizeHtml } from '../utils/sanitize.js';
+import { getMediaUrl } from '../utils/media.js';
 
-const API_ORIGIN = 'https://ipes-diht.onrender.com';
-
-function getMediaUrl(url) {
-  if (!url) return '';
-
-  if (url.startsWith('http://') || url.startsWith('https://')) {
-    return url;
-  }
-
-  return `${API_ORIGIN}${url.startsWith('/') ? '' : '/'}${url}`;
-}
 
 export default function PostDetail() {
   const { slug } = useParams();

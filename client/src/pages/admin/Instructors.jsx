@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import api from '../../api/client.js';
+import { getMediaUrl } from '../../utils/media.js';
 
 function initials(name) {
   const cleaned = String(name).replace(/\b(Dr|Prof)\.?\s+/gi, '').replace(/\(.*?\)/g, '');
@@ -32,7 +33,7 @@ export default function Instructors() {
             <tbody>
               {list.map((i) => (
                 <tr key={i._id}>
-                  <td>{i.photoPath ? <img className="thumb" src={`/${i.photoPath}`} width="56" height="56" alt={`Photo of ${i.name}`} /> : <span className="avatar-ph thumb">{initials(i.name)}</span>}</td>
+                  <td>{i.photoPath ? <img className="thumb" src={getMediaUrl(i.photoPath)} width="56" height="56" alt={`Photo of ${i.name}`} /> : <span className="avatar-ph thumb">{initials(i.name)}</span>}</td>
                   <td>{i.name}</td>
                   <td>{i.role}</td>
                   <td><span className={`status st-${i.isPublished ? 'published' : 'draft'}`}>{i.isPublished ? 'Published' : 'Draft'}</span></td>

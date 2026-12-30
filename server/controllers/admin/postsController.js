@@ -1,9 +1,6 @@
-import path from 'path';
 import Post from '../../models/Post.js';
 import { slugify } from '../../utils/helpers.js';
-import { safeUnlink } from '../../middleware/upload.js';
-
-const POSTS_DIR = path.resolve('uploads/posts');
+import { storePublicMedia, deletePublicMedia } from '../../utils/mediaStorage.js';
 
 export async function listPosts(req, res, next) {
   try {
@@ -34,10 +31,11 @@ export async function createPost(req, res, next) {
     if (!title.trim()) return res.status(422).json({ errors: { title: 'Title is required.' } });
     const slug = await uniqueSlug(title);
     const mediaType = req.file ? (req.file.mimetype.startsWith('video') ? 'video' : 'image') : 'none';
+    const mediaFile = req.file ? await storePublicMedia(req.file, 'posts') : null;
     const post = await Post.create({
       slug, title: title.trim(), body, status,
       isPinned: isPinned === '1' || isPinned === true,
-      mediaType, mediaFile: req.file ? req.file.filename : null, mediaAlt,
+      mediaType, mediaFile, mediaAlt,
       publishedAt: status === 'published' ? new Date() : null,
     });
     res.status(201).json({ ok: true, post });
@@ -61,13 +59,14 @@ export async function updatePost(req, res, next) {
       if (status === 'published' && !post.publishedAt) post.publishedAt = new Date();
     }
     if (removeMedia === '1' && post.mediaFile) {
-      safeUnlink(POSTS_DIR, post.mediaFile);
+      await deletePublicMedia(post.mediaFile);
       post.mediaType = 'none'; post.mediaFile = null; post.mediaAlt = null;
     }
     if (req.file) {
-      if (post.mediaFile) safeUnlink(POSTS_DIR, post.mediaFile);
+      const mediaFile = await storePublicMedia(req.file, 'posts');
+      if (post.mediaFile) await deletePublicMedia(post.mediaFile);
       post.mediaType = req.file.mimetype.startsWith('video') ? 'video' : 'image';
-      post.mediaFile = req.file.filename;
+      post.mediaFile = mediaFile;
     }
     await post.save();
     res.json({ ok: true, post });
@@ -77,7 +76,7 @@ export async function updatePost(req, res, next) {
 export async function deletePost(req, res, next) {
   try {
     const post = await Post.findByIdAndDelete(req.params.id);
-    if (post?.mediaFile) safeUnlink(POSTS_DIR, post.mediaFile);
+    if (post?.mediaFile) await deletePublicMedia(post.mediaFile);
     res.json({ ok: !!post });
   } catch (err) { next(err); }
 }

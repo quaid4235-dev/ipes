@@ -2,10 +2,7 @@ import crypto from 'crypto';
 import Application from '../models/Application.js';
 import Course from '../models/Course.js';
 import { rateCount, rateHit } from '../middleware/rateLimit.js';
-import { safeUnlink } from '../middleware/upload.js';
-import path from 'path';
-
-const PRIVATE_APPLICANTS_DIR = path.resolve('uploads/applicants');
+import { storePrivateMedia } from '../utils/mediaStorage.js';
 
 /** GET /api/apply/token — one-time submission token; prevents duplicate applications on reload/back/double-click. */
 export function issueApplyToken(req, res) {
@@ -42,7 +39,6 @@ export async function submitApplication(req, res, next) {
     const tokenOk = onceToken && haveToken && onceToken.length === haveToken.length &&
       crypto.timingSafeEqual(Buffer.from(onceToken), Buffer.from(haveToken));
     if (!tokenOk) {
-      if (req.file) safeUnlink(PRIVATE_APPLICANTS_DIR, req.file.filename);
       return res.status(409).json({ error: 'This form has already been submitted or has expired. Please reload the page and try again.' });
     }
 
@@ -63,12 +59,12 @@ export async function submitApplication(req, res, next) {
     if (!req.file) errors.photo = 'Upload a profile picture (JPG, PNG or WebP).';
 
     if (Object.keys(errors).length) {
-      if (req.file) safeUnlink(PRIVATE_APPLICANTS_DIR, req.file.filename);
       return res.status(422).json({ errors });
     }
 
     consumeApplyToken(req, onceToken); // burn the token before creating, so a duplicate submit cannot reuse it
     await rateHit(req, 'apply');
+    const photoFile = await storePrivateMedia(req.file);
 
     let ref = null;
     for (let i = 0; i < 5 && !ref; i++) {
@@ -81,7 +77,7 @@ export async function submitApplication(req, res, next) {
           email: email.trim(),
           studyMode: mode,
           course: course._id,
-          photoFile: req.file.filename,
+          photoFile,
           consent: true,
           consentAt: new Date(),
           status: 'Pending',
@@ -93,7 +89,6 @@ export async function submitApplication(req, res, next) {
     }
     res.json({ ok: true, reference: ref });
   } catch (err) {
-    if (req.file) safeUnlink(PRIVATE_APPLICANTS_DIR, req.file.filename);
     next(err);
   }
 }

@@ -1,8 +1,5 @@
-import path from 'path';
 import Instructor from '../../models/Instructor.js';
-import { safeUnlink } from '../../middleware/upload.js';
-
-const INSTRUCTORS_DIR = path.resolve('uploads/instructors');
+import { storePublicMedia, deletePublicMedia } from '../../utils/mediaStorage.js';
 
 export async function listInstructors(req, res, next) {
   try {
@@ -40,7 +37,7 @@ export async function createInstructor(req, res, next) {
     if (!name.trim() || !role.trim()) return res.status(422).json({ errors: { name: 'Name and role are required.' } });
     const instructor = await Instructor.create({
       ...fieldsFromBody(req.body),
-      photoPath: req.file ? `uploads/instructors/${req.file.filename}` : null,
+      photoPath: req.file ? await storePublicMedia(req.file, 'instructors') : null,
     });
     res.status(201).json({ ok: true, instructor });
   } catch (err) { next(err); }
@@ -52,12 +49,13 @@ export async function updateInstructor(req, res, next) {
     if (!instructor) return res.status(404).json({ error: 'Instructor not found.' });
     Object.assign(instructor, fieldsFromBody(req.body));
     if (req.body.removePhoto === '1' && instructor.photoPath) {
-      safeUnlink(INSTRUCTORS_DIR, path.basename(instructor.photoPath));
+      await deletePublicMedia(instructor.photoPath);
       instructor.photoPath = null;
     }
     if (req.file) {
-      if (instructor.photoPath) safeUnlink(INSTRUCTORS_DIR, path.basename(instructor.photoPath));
-      instructor.photoPath = `uploads/instructors/${req.file.filename}`;
+      const photoPath = await storePublicMedia(req.file, 'instructors');
+      if (instructor.photoPath) await deletePublicMedia(instructor.photoPath);
+      instructor.photoPath = photoPath;
     }
     await instructor.save();
     res.json({ ok: true, instructor });
@@ -81,7 +79,7 @@ export async function moveInstructor(req, res, next) {
 export async function deleteInstructor(req, res, next) {
   try {
     const instructor = await Instructor.findByIdAndDelete(req.params.id);
-    if (instructor?.photoPath) safeUnlink(INSTRUCTORS_DIR, path.basename(instructor.photoPath));
+    if (instructor?.photoPath) await deletePublicMedia(instructor.photoPath);
     res.json({ ok: !!instructor });
   } catch (err) { next(err); }
 }

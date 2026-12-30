@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import api from '../api/client.js';
 import { useSettings } from '../context/SettingsContext.jsx';
 import PostCard from '../components/PostCard.jsx';
+import { getMediaUrl } from '../utils/media.js';
 
 function initials(name) {
   const cleaned = String(name).replace(/\b(Dr|Prof)\.?\s+/gi, '').replace(/\(.*?\)/g, '');
@@ -108,7 +109,7 @@ export default function Home() {
             {instructors.map((i) => (
               <li key={i._id}>
                 {i.photoPath
-                  ? <img className="avatar" src={`/${i.photoPath}`} width="104" height="104" loading="lazy" alt={`Portrait of ${i.name}`} />
+                  ? <img className="avatar" src={getMediaUrl(i.photoPath)} width="104" height="104" loading="lazy" alt={`Portrait of ${i.name}`} />
                   : <div className="avatar avatar-ph" role="img" aria-label={`Photo of ${i.name} to be added`}>{initials(i.name)}</div>}
                 <div><strong>{i.name}</strong><br /><span className="role">{i.role}</span></div>
               </li>

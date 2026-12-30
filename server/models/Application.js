@@ -7,7 +7,7 @@ const applicationSchema = new mongoose.Schema({
   email: { type: String, required: true, maxlength: 190 },
   studyMode: { type: String, enum: ['Physical', 'Online'], required: true },
   course: { type: mongoose.Schema.Types.ObjectId, ref: 'Course', required: true },
-  photoFile: { type: String, required: true }, // private storage filename only
+  photoFile: { type: String, required: true }, // private storage value (Cloudinary authenticated asset or local filename)
   consent: { type: Boolean, required: true },
   consentAt: { type: Date, required: true },
   status: { type: String, enum: ['Pending', 'Approved', 'Rejected'], default: 'Pending' },

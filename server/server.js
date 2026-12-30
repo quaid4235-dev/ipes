@@ -30,8 +30,8 @@ app.use(helmet({
   contentSecurityPolicy: {
     directives: {
       defaultSrc: ["'self'"],
-      imgSrc: ["'self'", 'data:'],
-      mediaSrc: ["'self'"],
+      imgSrc: ["'self'", 'data:', 'https://res.cloudinary.com'],
+      mediaSrc: ["'self'", 'https://res.cloudinary.com'],
       styleSrc: ["'self'"],
       objectSrc: ["'none'"],
       connectSrc: ["'self'"],

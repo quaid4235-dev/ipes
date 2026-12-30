@@ -1,6 +1,7 @@
 import fs from 'fs';
 import path from 'path';
 import Application from '../../models/Application.js';
+import { fetchPrivateMedia } from '../../utils/mediaStorage.js';
 
 const PRIVATE_APPLICANTS_DIR = path.resolve('uploads/applicants');
 
@@ -45,6 +46,12 @@ export async function getApplicationPhoto(req, res, next) {
   try {
     const application = await Application.findById(req.params.id).lean();
     if (!application?.photoFile) return res.status(404).end();
+    const privateMedia = await fetchPrivateMedia(application.photoFile);
+    if (privateMedia) {
+      res.set('Content-Type', privateMedia.contentType);
+      res.set('Cache-Control', 'private, no-store');
+      return res.send(privateMedia.buffer);
+    }
     const filePath = path.join(PRIVATE_APPLICANTS_DIR, path.basename(application.photoFile));
     if (!fs.existsSync(filePath)) return res.status(404).end();
     res.sendFile(filePath);

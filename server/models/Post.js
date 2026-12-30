@@ -5,7 +5,7 @@ const postSchema = new mongoose.Schema({
   title: { type: String, required: true, maxlength: 200 },
   body: { type: String, default: null },
   mediaType: { type: String, enum: ['none', 'image', 'video'], default: 'none' },
-  mediaFile: { type: String, default: null }, // public uploads/posts/<file>
+  mediaFile: { type: String, default: null }, // Cloudinary URL, or legacy uploads/posts/<file>
   mediaAlt: { type: String, default: null, maxlength: 300 },
   status: { type: String, enum: ['draft', 'published'], default: 'draft' },
   isPinned: { type: Boolean, default: false },

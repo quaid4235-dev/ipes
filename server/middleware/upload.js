@@ -31,19 +31,21 @@ function fileFilterFor(allowed) {
 }
 
 export const uploadApplicantPhoto = multer({
-  storage: storageFor(path.resolve('uploads/applicants')),
+  storage: multer.memoryStorage(),
   limits: { fileSize: mb('MAX_PHOTO_MB', 3) },
   fileFilter: fileFilterFor(IMG_TYPES),
 });
 
+// Public media is held in memory, then stored on Cloudinary (see
+// utils/mediaStorage.js) so it survives Render restarts/redeploys.
 export const uploadInstructorPhoto = multer({
-  storage: storageFor(path.resolve('uploads/instructors')),
+  storage: multer.memoryStorage(),
   limits: { fileSize: mb('MAX_PHOTO_MB', 3) },
   fileFilter: fileFilterFor(IMG_TYPES),
 });
 
 export const uploadPostMedia = multer({
-  storage: storageFor(path.resolve('uploads/posts')),
+  storage: multer.memoryStorage(),
   limits: { fileSize: Math.max(mb('MAX_POST_IMAGE_MB', 6), mb('MAX_POST_VIDEO_MB', 100)) },
   fileFilter: fileFilterFor({ ...IMG_TYPES, ...VIDEO_TYPES }),
 });

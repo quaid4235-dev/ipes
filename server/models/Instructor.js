@@ -7,7 +7,7 @@ const instructorSchema = new mongoose.Schema({
   bio: { type: String, default: null },
   subjects: { type: String, default: '', maxlength: 300 },
   teachingModes: { type: String, default: 'Physical and Online', maxlength: 60 },
-  photoPath: { type: String, default: null }, // e.g. "uploads/instructors/<file>" or null
+  photoPath: { type: String, default: null }, // Cloudinary URL, legacy "uploads/instructors/<file>", or null
   isFeatured: { type: Boolean, default: true },
   sortOrder: { type: Number, default: 0 },
   isPublished: { type: Boolean, default: true },
