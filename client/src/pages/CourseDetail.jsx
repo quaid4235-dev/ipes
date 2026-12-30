@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import api from '../api/client.js';
+import { sanitizeHtml } from '../utils/sanitize.js';
 import { useSettings } from '../context/SettingsContext.jsx';
 
 export default function CourseDetail() {
@@ -43,7 +44,7 @@ export default function CourseDetail() {
       </div></section>
       <section className="section"><div className="container article">
         <p className="lead">{course.summary}</p>
-        {course.details && <div dangerouslySetInnerHTML={{ __html: course.details }} />}
+        {course.details && <div dangerouslySetInnerHTML={{ __html: sanitizeHtml(course.details) }} />}
         {isPrep && <p>IPES offers preparation classes only. IPES is not an official test centre, and we do not promise admissions, visas or test results.</p>}
         <p className="note">For fees, course duration, and class timings, enquire on WhatsApp.</p>
         <div className="field mt">

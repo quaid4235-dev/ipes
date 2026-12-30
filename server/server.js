@@ -15,6 +15,9 @@ import { errorHandler } from './middleware/errorHandler.js';
 
 const PORT = process.env.PORT || 4000;
 const IS_PROD = process.env.APP_ENV === 'production';
+if (IS_PROD && (!process.env.SESSION_SECRET || process.env.SESSION_SECRET.length < 32)) {
+  throw new Error('SESSION_SECRET must be set to a random value of at least 32 characters in production.');
+}
 
 await connectDB();
 
@@ -29,7 +32,9 @@ app.use(helmet({
       defaultSrc: ["'self'"],
       imgSrc: ["'self'", 'data:'],
       mediaSrc: ["'self'"],
-      styleSrc: ["'self'", "'unsafe-inline'"],
+      styleSrc: ["'self'"],
+      objectSrc: ["'none'"],
+      connectSrc: ["'self'"],
       scriptSrc: ["'self'"],
       frameAncestors: ["'self'"],
       baseUri: ["'self'"],
@@ -47,8 +52,8 @@ app.use(cors({
   credentials: true,
 }));
 
-app.use(express.json());
-app.use(express.urlencoded({ extended: true }));
+app.use(express.json({ limit: '100kb' }));
+app.use(express.urlencoded({ extended: true, limit: '100kb' }));
 
 // Session configuration
 app.use(session({

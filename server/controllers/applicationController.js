@@ -7,6 +7,20 @@ import path from 'path';
 
 const PRIVATE_APPLICANTS_DIR = path.resolve('uploads/applicants');
 
+/** GET /api/apply/token — one-time submission token; prevents duplicate applications on reload/back/double-click. */
+export function issueApplyToken(req, res) {
+  req.session.applyOnce = crypto.randomBytes(32).toString('hex');
+  res.json({ token: req.session.applyOnce });
+}
+
+function consumeApplyToken(req, sent) {
+  const have = req.session?.applyOnce;
+  if (!sent || !have || sent.length !== have.length) return false;
+  if (!crypto.timingSafeEqual(Buffer.from(sent), Buffer.from(have))) return false;
+  delete req.session.applyOnce; // single use
+  return true;
+}
+
 /** GET /api/apply/courses — active courses grouped for the admission form's <select>. */
 export async function applyCourseOptions(req, res, next) {
   try {
@@ -21,8 +35,16 @@ export async function applyCourseOptions(req, res, next) {
  */
 export async function submitApplication(req, res, next) {
   try {
-    const { fullName = '', phone = '', email = '', mode = '', courseId = '', consent, website = '' } = req.body || {};
+    const { fullName = '', phone = '', email = '', mode = '', courseId = '', consent, website = '', onceToken = '' } = req.body || {};
     if (website) return res.json({ ok: true }); // honeypot: pretend success, save nothing
+
+    const haveToken = req.session?.applyOnce;
+    const tokenOk = onceToken && haveToken && onceToken.length === haveToken.length &&
+      crypto.timingSafeEqual(Buffer.from(onceToken), Buffer.from(haveToken));
+    if (!tokenOk) {
+      if (req.file) safeUnlink(PRIVATE_APPLICANTS_DIR, req.file.filename);
+      return res.status(409).json({ error: 'This form has already been submitted or has expired. Please reload the page and try again.' });
+    }
 
     if ((await rateCount(req, 'apply', 3600)) >= 8) {
       return res.status(429).json({ error: 'Too many submissions from your connection. Please try again later or contact us on WhatsApp.' });
@@ -45,6 +67,7 @@ export async function submitApplication(req, res, next) {
       return res.status(422).json({ errors });
     }
 
+    consumeApplyToken(req, onceToken); // burn the token before creating, so a duplicate submit cannot reuse it
     await rateHit(req, 'apply');
 
     let ref = null;

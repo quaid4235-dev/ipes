@@ -57,7 +57,7 @@ export async function updateApplicationStatus(req, res, next) {
     const update = {};
     if (status && ['Pending', 'Approved', 'Rejected'].includes(status)) update.status = status;
     if (adminNotes !== undefined) update.adminNotes = adminNotes;
-    const application = await Application.findByIdAndUpdate(req.params.id, update, { new: true }).select('-photoFile');
+    const application = await Application.findByIdAndUpdate(req.params.id, update, { returnDocument: 'after' }).select('-photoFile');
     res.json({ ok: !!application, application });
   } catch (err) { next(err); }
 }

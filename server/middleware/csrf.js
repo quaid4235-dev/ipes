@@ -10,7 +10,9 @@ export function ensureCsrfToken(req, res, next) {
 export function requireCsrf(req, res, next) {
   const sent = req.get('X-CSRF-Token');
   const have = req.session?.csrf;
-  if (!sent || !have || sent !== have) {
+  const ok = sent && have && sent.length === have.length &&
+    crypto.timingSafeEqual(Buffer.from(sent), Buffer.from(have));
+  if (!ok) {
     return res.status(419).json({ error: 'Your session expired or the request was invalid. Please reload and try again.' });
   }
   next();

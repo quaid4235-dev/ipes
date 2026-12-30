@@ -34,13 +34,18 @@ export default function Home() {
       <section className="hero-light">
         <div className="container hero-grid">
           <div>
-            <span className="tag">Physical &amp; Online Classes</span>
-            <h1>Build Skills. Speak with Confidence. Shape Your Future.</h1>
-            <p className="lead">English, professional skills and test preparation in Peshawar.</p>
+            <span className="tag">✦ Physical &amp; Online Classes · Peshawar</span>
+            <h1>Build Skills.<br />Speak with <em>Confidence.</em><br />Shape Your Future.</h1>
+            <p className="lead">English, professional skills and test preparation in Peshawar — practical classes designed around your goals, in person or online.</p>
             <div className="btns">
               <Link className="btn btn-teal" to="/courses">Explore Courses <span aria-hidden="true">→</span></Link>
               <Link className="btn btn-outline-navy" to="/apply">Apply Now</Link>
             </div>
+            <ul className="hero-points">
+              <li>English &amp; communication</li>
+              <li>Safety &amp; IT skills</li>
+              <li>Study-abroad preparation</li>
+            </ul>
           </div>
           <figure className="hero-img">
             <img src="/assets/img/photos/hero.jpg" width="800" height="560" fetchpriority="high" alt="Two adult students writing in notebooks at desks in a bright classroom" />
@@ -50,6 +55,11 @@ export default function Home() {
 
       <section className="section tight">
         <div className="container">
+          <div className="section-head">
+            <p className="eyebrow">Explore IPES</p>
+            <h2>Choose the path that fits your future</h2>
+            <p>Three focused areas, one goal: skills you can actually use.</p>
+          </div>
           <div className="cat-grid">
             {CARDS.map((c) => (
               <article key={c.slug} className={`cat-card ${c.tint}`}>
@@ -107,9 +117,27 @@ export default function Home() {
         </div>
       </section>
 
+      <section className="section why">
+        <div className="container">
+          <div className="section-head">
+            <p className="eyebrow">Why IPES</p>
+            <h2>Learning that moves you forward</h2>
+          </div>
+          <div className="grid g3">
+            <article className="card why-card"><span className="why-num">01</span><h3>Practical, not just theoretical</h3><p>Classes focus on speaking, workplace communication and real tasks — so progress shows up in daily life.</p></article>
+            <article className="card why-card"><span className="why-num">02</span><h3>Physical &amp; online</h3><p>Join in Peshawar or learn from anywhere. Choose the mode that fits your schedule when you apply.</p></article>
+            <article className="card why-card"><span className="why-num">03</span><h3>Verifiable certificates</h3><p>IPES certificates can be checked online with a verification code, giving employers a simple way to confirm them.</p></article>
+          </div>
+          <div className="cta-band">
+            <div><h2>Ready to start?</h2><p>Tell us which course you are interested in and our staff will contact you.</p></div>
+            <Link className="btn btn-gold" to="/apply">Apply Now <span aria-hidden="true">→</span></Link>
+          </div>
+        </div>
+      </section>
+
       <section className="section alt">
         <div className="container">
-          <h2>Latest Updates</h2>
+          <div className="section-head"><p className="eyebrow">News &amp; notices</p><h2>Latest Updates</h2></div>
           {posts.length > 0 ? (
             <>
               <div className="grid g3">{posts.map((p) => <PostCard key={p._id} post={p} />)}</div>

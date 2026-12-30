@@ -9,7 +9,7 @@
     "dev": "node --watch server.js",
     "seed": "node seed/seed.js",
     "create-admin": "node seed/createAdmin.js",
-    "test": "node --test tests/"
+    "test": "node --test tests/*.test.js"
   },
   "dependencies": {
     "bcryptjs": "^2.4.3",

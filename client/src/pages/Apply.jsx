@@ -13,10 +13,12 @@ export default function Apply() {
   const [photoPreview, setPhotoPreview] = useState(null);
   const [submitting, setSubmitting] = useState(false);
   const [reference, setReference] = useState(null);
+  const [onceToken, setOnceToken] = useState('');
   const fileInputRef = useRef(null);
 
   useEffect(() => {
     api.get('/apply/courses').then((d) => setCourses(d.courses)).catch(() => {});
+    api.get('/apply/token').then((d) => setOnceToken(d.token)).catch(() => {});
   }, []);
 
   useEffect(() => {
@@ -85,10 +87,12 @@ export default function Apply() {
       form.append('courseId', values.courseId);
       form.append('consent', values.consent ? '1' : '');
       form.append('website', values.website); // honeypot, always empty
+      form.append('onceToken', onceToken);
       form.append('photo', photoFile);
       const data = await api.post('/apply', form, { isForm: true });
       setReference(data.reference);
     } catch (err) {
+      if (err.status === 409) api.get('/apply/token').then((d) => setOnceToken(d.token)).catch(() => {});
       if (err.data?.errors) setErrors(err.data.errors);
       else setErrors({ _: err.message || 'We could not save your application. Please try again.' });
     } finally {

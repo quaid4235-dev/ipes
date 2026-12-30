@@ -30,7 +30,7 @@ export default function Login() {
     <>
       <a className="skip" href="#main">Skip to main content</a>
       <main id="main" className="section">
-        <div className="container" style={{ maxWidth: 420 }}>
+        <div className="container login-box">
           <h1>IPES Admin login</h1>
           {error && <p className="alert alert-error" role="alert">{error}</p>}
           <form className="form" onSubmit={onSubmit} noValidate>

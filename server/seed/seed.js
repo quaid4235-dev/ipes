@@ -84,7 +84,7 @@ async function run() {
 
   const catDocs = {};
   for (const c of categories) {
-    catDocs[c.slug] = await Category.findOneAndUpdate({ slug: c.slug }, c, { upsert: true, new: true });
+    catDocs[c.slug] = await Category.findOneAndUpdate({ slug: c.slug }, c, { upsert: true, returnDocument: 'after' });
   }
   console.log(`[seed] ${Object.keys(catDocs).length} categories`);
 
@@ -95,7 +95,7 @@ async function run() {
       await Course.findOneAndUpdate(
         { slug },
         { slug, name, summary, category: catDocs[catSlug]._id, sortOrder: i + 1 },
-        { upsert: true, new: true },
+        { upsert: true, returnDocument: 'after' },
       );
       courseCount += 1;
     }
@@ -103,7 +103,7 @@ async function run() {
   console.log(`[seed] ${courseCount} courses`);
 
   for (const i of instructors) {
-    await Instructor.findOneAndUpdate({ name: i.name }, i, { upsert: true, new: true });
+    await Instructor.findOneAndUpdate({ name: i.name }, i, { upsert: true, returnDocument: 'after' });
   }
   console.log(`[seed] ${instructors.length} instructors`);
 

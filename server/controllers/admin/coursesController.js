@@ -54,7 +54,7 @@ export async function updateCategory(req, res, next) {
     const category = await Category.findByIdAndUpdate(
       req.params.id,
       update,
-      { new: true }
+      { returnDocument: 'after' }
     );
 
     if (!category) {
@@ -190,7 +190,7 @@ export async function updateCourse(req, res, next) {
     const course = await Course.findByIdAndUpdate(
       req.params.id,
       update,
-      { new: true }
+      { returnDocument: 'after' }
     );
 
     if (!course) {

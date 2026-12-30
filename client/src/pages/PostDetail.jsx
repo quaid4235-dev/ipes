@@ -2,6 +2,7 @@
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import api from '../api/client.js';
+import { sanitizeHtml } from '../utils/sanitize.js';
 
 const API_ORIGIN = 'https://ipes-diht.onrender.com';
 
@@ -91,7 +92,7 @@ export default function PostDetail() {
         )}
 
         {post.body && (
-          <div dangerouslySetInnerHTML={{ __html: post.body }} />
+          <div dangerouslySetInnerHTML={{ __html: sanitizeHtml(post.body) }} />
         )}
       </div>
     </section>

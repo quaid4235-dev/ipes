@@ -154,7 +154,7 @@ export async function certAllocateNumber(year) {
     const seq = await CertificateSequence.findOneAndUpdate(
       { seqYear: year },
       { $inc: { lastNumber: 1 } },
-      { upsert: true, new: true, setDefaultsOnInsert: true },
+      { upsert: true, returnDocument: 'after', setDefaultsOnInsert: true },
     );
     const candidate = `IPES-${year}-${String(seq.lastNumber).padStart(4, '0')}`;
     const reserved = await certRegistryLookup('certificate_no', candidate);
